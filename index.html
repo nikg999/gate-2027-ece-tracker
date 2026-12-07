@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="Personal GATE 2027 ECE syllabus and revision tracker">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>GATE 2027 · ECE Tracker</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#293950;--text:#edf3fb;--muted:#9badc4;--green:#38c995;--blue:#6ea8ff;--amber:#f3bd62;--red:#ff7f87;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#101827ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px max(16px,calc((100vw - 1000px)/2));}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#1e9b79,#2864b8);display:grid;place-items:center;font-weight:900}
+h1{font-size:17px;margin:0}header small{color:var(--muted)}
+main{max-width:1000px;margin:auto;padding:18px 14px 90px}.tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 14px;position:sticky;top:67px;z-index:4;background:var(--bg)}
+button,select,input{font:inherit}button{border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);padding:10px 13px;cursor:pointer}button.primary{background:#167b61;border-color:#249b78}button.active{background:#244d71;border-color:#6ea8ff}button.danger{color:#ff9ca2}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:var(--panel2);border-radius:14px;padding:12px}.stat b{display:block;font-size:24px}.muted,small{color:var(--muted)}.progress{height:9px;background:#26364b;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);border-radius:99px}
+h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0}.subject{border:1px solid var(--line);border-radius:15px;margin:10px 0;overflow:hidden}.subject-head{padding:14px;background:var(--panel2);display:flex;justify-content:space-between;gap:12px;align-items:center;cursor:pointer}.subject-body{padding:12px}.topic{padding:12px 0;border-bottom:1px solid var(--line)}.topic:last-child{border:0}.topic-title{font-weight:600;margin-bottom:9px}.checks{display:flex;flex-wrap:wrap;gap:12px}.checks label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:5px}.checks input{accent-color:var(--green);width:17px;height:17px}
+select,input[type=text],input[type=date],textarea{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:11px;padding:10px;width:100%}textarea{min-height:80px;resize:vertical}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.toolbar select{max-width:240px}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.task input{accent-color:var(--green);width:18px;height:18px;margin-top:3px}.task.done span{text-decoration:line-through;color:var(--muted)}
+.pill{font-size:11px;border-radius:99px;padding:3px 8px;background:#26364b;color:var(--muted)}.empty{color:var(--muted);padding:18px;text-align:center}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:18px}
+@media(min-width:700px){main{padding-top:24px}.dashgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.dashgrid .panel{margin:0}.topic{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px}.topic-title{margin:0}.checks{justify-content:flex-end}}
+@media(max-width:420px){.grid{gap:7px}.stat{padding:10px}.stat b{font-size:21px}.tabs button{white-space:nowrap}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">G</div><div><h1>GATE 2027 · ECE Tracker</h1><small>Your syllabus, PYQs & revision in one place</small></div></div></header>
+<main>
+<nav class="tabs" aria-label="Main navigation">
+<button class="active" data-tab="dashboard">Dashboard</button><button data-tab="syllabus">Syllabus</button><button data-tab="tasks">Daily tasks</button><button data-tab="backup">Backup & settings</button>
+</nav>
+<section id="dashboard" class="page">
+<div class="dashgrid">
+<div class="panel">
+<div class="muted">Overall mastery</div><div style="display:flex;align-items:baseline;gap:10px"><strong id="overall" style="font-size:42px">0%</strong><span class="muted" id="mastered">0 topics mastered</span></div>
+<div class="progress"><span id="overallbar" style="width:0%"></span></div>
+<p class="muted" style="font-size:12px">A topic is mastered when Learning, PYQs and Revision are all checked.</p>
+</div>
+<div class="panel"><h2>Progress snapshot</h2><div class="grid">
+<div class="stat"><b id="learned">0</b><small>Learned</small></div><div class="stat"><b id="pyqs">0</b><small>PYQs done</small></div><div class="stat"><b id="revised">0</b><small>Revised</small></div>
+</div></div></div>
+<div class="panel" style="margin-top:14px"><h2>Subject progress</h2><div id="subjectProgress"></div></div>
+<div class="panel"><h2>Next pending topics</h2><div id="pendingPreview"></div><button style="margin-top:8px" onclick="switchTab('syllabus')">Open syllabus →</button></div>
+</section>
+<section id="syllabus" class="page" hidden>
+<div class="panel"><h2>ECE syllabus tracker</h2><p class="muted">Tick each stage separately. Use the filters to find pending or completed topics.</p>
+<div class="toolbar"><select id="subjectFilter"><option value="all">All subjects</option></select><select id="statusFilter"><option value="all">All topics</option><option value="pending">Not mastered</option><option value="mastered">Mastered</option><option value="untouched">Not started</option></select></div>
+<div id="syllabusList"></div></div>
+</section>
+<section id="tasks" class="page" hidden>
+<div class="panel"><h2>Daily study tasks</h2><p class="muted">Add today's targets and tick them off as you finish.</p>
+<div class="row"><input id="taskInput" type="text" placeholder="e.g. Solve 15 Network Theory PYQs"><button class="primary" id="addTask">Add task</button></div>
+<div style="margin-top:12px" class="row"><label class="muted" for="taskDate">Date</label><input id="taskDate" type="date"></div><div id="taskList" style="margin-top:12px"></div></div>
+<div class="panel"><h2>Study log</h2><div class="row"><input id="hours" type="number" min="0" max="24" step=".25" placeholder="Hours studied"><button id="saveHours">Save hours</button></div><p class="muted" id="hoursMsg"></p></div>
+</section>
+<section id="backup" class="page" hidden>
+<div class="panel"><h2>Backup your progress</h2><p class="muted">Your progress is stored in this browser on this device. Export backups regularly, especially before clearing browser data.</p><div class="toolbar"><button class="primary" id="export">Download backup</button><button id="importBtn">Import backup</button><input id="importFile" type="file" accept="application/json" hidden></div><div id="backupMsg" class="muted"></div></div>
+<div class="panel"><h2>App installation</h2><p>After hosting this app on a secure HTTPS website, open it in Chrome on Android, tap the three-dot menu, then choose <b>Install app</b> or <b>Add to Home screen</b>.</p><p class="muted">It can then launch like an app and work offline after its first load.</p></div>
+<div class="panel"><h2>About this tracker</h2><p class="muted">This is a personal study tracker, not an official GATE app. Topic groupings are study-friendly summaries; always cross-check the official GATE 2027 EC syllabus.</p><button class="danger" id="reset">Reset all progress</button></div>
+</section>
+<footer>GATE 2027 ECE · Personal study companion · Your data stays in this browser</footer>
+</main>
+<script>
+const SYLLABUS = [{"id": "GA", "name": "General Aptitude", "topics": ["Verbal Ability: grammar, vocabulary and sentence completion", "Reading and comprehension", "Numerical computation and estimation", "Numerical reasoning and data interpretation", "Analytical and spatial aptitude"]}, {"id": "MATH", "name": "Engineering Mathematics", "topics": ["Linear Algebra: matrices, determinants, systems of equations, eigenvalues and eigenvectors", "Calculus: limits, continuity, differentiation, integration, maxima and minima", "Differential Equations: first- and higher-order ODEs, partial differential equations", "Vector Analysis: gradient, divergence, curl, line/surface/volume integrals and integral theorems", "Complex Analysis: analytic functions, Cauchy theorem, Taylor and Laurent series, residues", "Probability and Statistics: random variables, distributions, mean, median, mode, standard deviation, conditional probability, correlation and regression"]}, {"id": "NSS", "name": "Networks, Signals and Systems", "topics": ["Circuit analysis: KCL, KVL, nodal and mesh analysis, network theorems", "AC circuits: phasors, power, resonance and maximum power transfer", "Transient analysis of RL, RC and RLC circuits", "Laplace transform and network functions", "Two-port networks and network parameters", "LTI systems: properties, impulse response, convolution, causality and stability", "Fourier series and Fourier transform", "Sampling theorem, sampling and reconstruction", "DTFT and DFT", "Z-transform and applications", "Continuous- and discrete-time system analysis"]}, {"id": "ED", "name": "Electronic Devices", "topics": ["Semiconductor fundamentals: energy bands, intrinsic/extrinsic materials and carrier concentration", "Carrier transport: drift, diffusion, mobility, resistivity and continuity equations", "Generation, recombination and Poisson equation", "PN junction diode and Zener diode", "Bipolar Junction Transistor (BJT)", "MOS capacitor and MOSFET", "MOSFET scaling", "LED, photodiode and solar cell"]}, {"id": "AN", "name": "Analog Circuits", "topics": ["Diode circuits: rectifiers, clippers and clampers", "BJT biasing and small-signal amplifiers", "MOSFET biasing and small-signal amplifiers", "Frequency response of amplifiers", "Feedback amplifiers and stability", "Differential amplifiers and current mirrors", "Operational amplifiers and applications", "Active filters, oscillators and waveform circuits"]}, {"id": "DIG", "name": "Digital Circuits", "topics": ["Number systems and representation of signed and floating-point numbers", "Boolean algebra, logic gates and minimisation", "Combinational circuits: arithmetic circuits, code converters, multiplexers and decoders", "Sequential circuits: latches and flip-flops", "Counters, shift registers and finite-state machines", "CMOS logic and timing parameters", "Data converters: sample-and-hold, ADC and DAC", "Semiconductor memories: ROM, SRAM and DRAM", "Computer organisation: instructions, addressing modes, ALU, datapath, control unit and pipelining"]}, {"id": "CTRL", "name": "Control Systems", "topics": ["Basic control components and feedback principles", "Transfer functions and block diagram reduction", "Signal flow graphs", "Time response and steady-state error", "Frequency response and frequency-domain specifications", "Routh-Hurwitz stability criterion", "Root locus", "Bode plots", "Nyquist stability criterion", "Compensators and PID controllers", "State-space representation and state equations"]}, {"id": "COM", "name": "Communications", "topics": ["Random processes: autocorrelation and power spectral density", "White noise and filtering of random signals", "Analog modulation: AM, FM and PM", "Analog modulation and demodulation; superheterodyne receivers", "Information theory: entropy, mutual information and channel capacity", "Source coding and pulse code modulation", "Digital modulation: ASK, PSK, FSK and QAM", "Digital transmission, bandwidth and inter-symbol interference", "MAP and ML detection", "Matched filters, SNR and probability of error", "Error control coding fundamentals"]}, {"id": "EM", "name": "Electromagnetics", "topics": ["Maxwell's equations in integral and differential forms", "Boundary conditions and electromagnetic wave equation", "Plane waves, polarisation, reflection and refraction", "Poynting vector, power flow and energy", "Wave propagation in different media and skin depth", "Transmission line equations and characteristic impedance", "Impedance matching, Smith chart and S-parameters", "Rectangular and circular waveguides", "Optical fibres", "Dipole and monopole antennas and antenna arrays"]}];
+const KEY='gate2027ece-v1';
+let state=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{progress:{},tasks:{},hours:{}}}catch(e){return {progress:{},tasks:{},hours:{}}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderAll()}
+function topicId(s,i){return s.id+'-'+i}
+function getP(id){return state.progress[id]||{learn:false,pyq:false,rev:false}}
+function mastered(id){let p=getP(id);return p.learn&&p.pyq&&p.rev}
+function allTopics(){return SYLLABUS.flatMap(s=>s.topics.map((t,i)=>({s,t,i,id:topicId(s,i)})))}
+function counts(){let a=allTopics();return {total:a.length,learn:a.filter(x=>getP(x.id).learn).length,pyq:a.filter(x=>getP(x.id).pyq).length,rev:a.filter(x=>getP(x.id).rev).length,mastered:a.filter(x=>mastered(x.id)).length}}
+function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderDashboard(){let c=counts(),pct=Math.round(c.mastered/c.total*100);document.getElementById('overall').textContent=pct+'%';document.getElementById('overallbar').style.width=pct+'%';document.getElementById('mastered').textContent=c.mastered+' / '+c.total+' topics mastered';['learned','pyqs','revised'].forEach((id,i)=>document.getElementById(id).textContent=[c.learn,c.pyq,c.rev][i]);
+document.getElementById('subjectProgress').innerHTML=SYLLABUS.map(s=>{let n=s.topics.length,m=s.topics.filter((t,i)=>mastered(topicId(s,i))).length,p=Math.round(m/n*100);return `<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(s.name)}</b><small>${m}/${n} · ${p}%</small></div><div class="progress" style="margin-top:6px"><span style="width:${p}%"></span></div></div>`}).join('');
+let pending=allTopics().filter(x=>!mastered(x.id)).slice(0,6);document.getElementById('pendingPreview').innerHTML=pending.length?pending.map(x=>`<div class="task"><span><b>${esc(x.t)}</b><br><small>${esc(x.s.name)}</small></span></div>`).join(''):'<div class="empty">All topics mastered. Great work!</div>'}
+function renderSyllabus(){let sf=document.getElementById('subjectFilter').value,st=document.getElementById('statusFilter').value;let arr=SYLLABUS.filter(s=>sf==='all'||s.id===sf).map(s=>({...s,items:s.topics.map((t,i)=>({t,i,id:topicId(s,i)})).filter(x=>st==='all'||(st==='mastered'?mastered(x.id):st==='untouched'?(!getP(x.id).learn&&!getP(x.id).pyq&&!getP(x.id).rev):!mastered(x.id)))})).filter(s=>s.items.length);
+document.getElementById('syllabusList').innerHTML=arr.map(s=>{let m=s.topics.filter((t,i)=>mastered(topicId(s,i))).length;return `<details class="subject" open><summary class="subject-head"><span><b>${esc(s.name)}</b><br><small>${m}/${s.topics.length} mastered</small></span><span class="pill">${Math.round(m/s.topics.length*100)}%</span></summary><div class="subject-body">${s.items.map(x=>{let p=getP(x.id);return `<div class="topic"><div class="topic-title">${esc(x.t)}</div><div class="checks"><label><input type="checkbox" data-id="${x.id}" data-key="learn" ${p.learn?'checked':''}> Learned</label><label><input type="checkbox" data-id="${x.id}" data-key="pyq" ${p.pyq?'checked':''}> PYQs</label><label><input type="checkbox" data-id="${x.id}" data-key="rev" ${p.rev?'checked':''}> Revised</label></div></div>`}).join('')}</div></details>`}).join('')||'<div class="empty">No topics match this filter.</div>';
+document.querySelectorAll('#syllabusList input[type=checkbox]').forEach(el=>el.addEventListener('change',()=>{let p=getP(el.dataset.id);p[el.dataset.key]=el.checked;state.progress[el.dataset.id]=p;save()}))}
+function today(){return new Date().toISOString().slice(0,10)}
+function renderTasks(){let d=document.getElementById('taskDate').value||today();document.getElementById('taskDate').value=d;let tasks=state.tasks[d]||[];document.getElementById('taskList').innerHTML=tasks.length?tasks.map((t,i)=>`<div class="task ${t.done?'done':''}"><input type="checkbox" data-i="${i}" ${t.done?'checked':''}><span style="flex:1">${esc(t.text)}</span><button class="danger" data-del="${i}" style="padding:5px 9px">Delete</button></div>`).join(''):'<div class="empty">No tasks for this date yet.</div>';
+document.querySelectorAll('#taskList input').forEach(el=>el.onchange=()=>{tasks[+el.dataset.i].done=el.checked;state.tasks[d]=tasks;save()});document.querySelectorAll('[data-del]').forEach(el=>el.onclick=()=>{tasks.splice(+el.dataset.del,1);state.tasks[d]=tasks;save()});
+document.getElementById('hoursMsg').textContent=state.hours[d]!=null?'Logged today: '+state.hours[d]+' hours':''}
+function renderAll(){renderDashboard();renderSyllabus();renderTasks()}
+function switchTab(tab){document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==tab);document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='syllabus')renderSyllabus();if(tab==='tasks')renderTasks()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+document.getElementById('subjectFilter').innerHTML='<option value="all">All subjects</option>'+SYLLABUS.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+document.getElementById('subjectFilter').onchange=renderSyllabus;document.getElementById('statusFilter').onchange=renderSyllabus;
+document.getElementById('taskDate').value=today();document.getElementById('taskDate').onchange=renderTasks;
+document.getElementById('addTask').onclick=()=>{let input=document.getElementById('taskInput'),v=input.value.trim(),d=document.getElementById('taskDate').value;if(!v)return;(state.tasks[d]??=[]).push({text:v,done:false});input.value='';save()};
+document.getElementById('saveHours').onclick=()=>{let v=Number(document.getElementById('hours').value),d=document.getElementById('taskDate').value;if(v<0||v>24||!Number.isFinite(v))return;state.hours[d]=v;save()};
+document.getElementById('export').onclick=()=>{let blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),state},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gate2027-ece-backup.json';a.click();URL.revokeObjectURL(a.href);document.getElementById('backupMsg').textContent='Backup downloaded.'};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{try{let j=JSON.parse(await e.target.files[0].text());if(!j.state?.progress)throw Error();state=j.state;save();document.getElementById('backupMsg').textContent='Backup restored successfully.'}catch(err){document.getElementById('backupMsg').textContent='Could not read that backup file.'}};
+document.getElementById('reset').onclick=()=>{if(confirm('Permanently clear all tracker progress and tasks on this browser?')){state={progress:{},tasks:{},hours:{}};save()}};
+renderAll();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
